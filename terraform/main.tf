@@ -6,3 +6,13 @@ module "lambda" {
   handler     = var.handler
   runtime     = var.runtime
 }
+
+terraform {
+  backend "s3" {
+    bucket         = "terraform-gha-state-rohit"
+    key            = "lamnbda/terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "terraform-gha-locks"
+    encrypt        = true
+  }
+}
