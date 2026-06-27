@@ -10,7 +10,7 @@ module "lambda" {
 terraform {
   backend "s3" {
     bucket         = "terraform-gha-state-rohit"
-    key            = "lamnbda/terraform.tfstate"
+    key            = "lambda/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "terraform-gha-locks"
     encrypt        = true
